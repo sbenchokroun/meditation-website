@@ -10,6 +10,7 @@ venv.bak/
 
 raw_data/
 notebooks/
+.streamlit/
 
 # OS generated files #
 ######################
