@@ -11,7 +11,6 @@ from pathlib import Path
 # from meditation.interface.main import pred_task1
 
 
-## select box from dataframe
 ## plot eeg
 
 API_URL = st.secrets["API_URL"]
