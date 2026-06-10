@@ -3,21 +3,28 @@ import numpy as np
 import pandas as pd
 import os
 import matplotlib.pyplot as plt
+import requests
+import pathlib
 
 from meditation import params
 from pathlib import Path
+# from meditation.api.fast import hello
 
 # from meditation.api.fast import model_pred_task1
 # from meditation.interface.main import pred_task1
 
 
-## plot eeg
-
 API_URL = st.secrets["API_URL"]
+DATAFILE_PATH= st.secrets["DATAFILE_PATH"]
 ROOT = os.getcwd()
 API_URL
+ROOT
+DATAFILE_PATH
+# ROOT2 = st.secrets["ROOT"]
+# os.system(ROOT2)
 
-@st.cache_data
+
+# @st.cache_data
 def load_participants(file) -> pd.DataFrame:
     return pd.read_csv(file, sep='\t')
 
@@ -27,18 +34,22 @@ def load_eeg(file) -> np.array:
 
 @st.cache_data
 def get_api_hello():
-    #res = f"{API_URL}/"
-    return root()
+    return requests.get(f"{API_URL}/").json()
 
 @st.cache_data
-def api_predict_task1():
-    # return pred_task1(sujets=1,labels=restCE01,sessions=premedita,window_size=1000,step=1000,start=0)
-    return 1 #pred_task1()
+def api_predict_task1_intra():
+    return requests.get(f"{API_URL}/predict/task1_intra")
+
+@st.cache_data
+def api_predict_task2_intra():
+    return requests.get(f"{API_URL}/predict/task1_intra")
+
+@st.cache_data
+def api_predict_task1_intra():
+    return requests.get(f"{API_URL}/predict/task1_intra")
 
 
-
-
-st.markdown("""# Projet Medidation""")
+st.markdown("""# Projet Meditation""")
 # st.markdown("""## This is a sub header""")
 # st.markdown("""This is text""")
 
@@ -52,55 +63,77 @@ message
 
 
 # choose participant
-df = load_participants(f"{ROOT}/data/participants_modif.tsv")
+df = load_participants("data/participants_modif.tsv")
 # subjects = st.dataframe(df.head())
 
 values = df['firstname'].tolist()
 options = df['participant_id'].tolist()
 dic = dict(zip(options, values))
 
-a = st.sidebar.selectbox('Choose a participant', options, format_func=lambda x: dic[x])
-st.write(a)
+sujet = st.sidebar.selectbox('Choose a participant', options, format_func=lambda x: dic[x])
+st.write(sujet)
+st.write(df[df['participant_id']==sujet]['firstname'])
+
+
+f"""
+  ## Prediction task1 intra for subject {sujet}
+"""
+st.markdown("""## Prediction task1 intra""")
+# query = '/predict/task1?sujets=1&labels=Medita&labels=slMedita&labels=restCE01&sessions=premedita&window_size=1000&step=1000&start=0'
+# predictions,test,accuracy_score,classification_report,Confusion_matrix = api_predict(query)
+# predictions
+# res = api_predict_task1_intra()
+# res
+
+
 
 
 # choose eeg file
 level_two_options = {
-    "Phases" : ['premedita','postmedita'],
-    "Meditation" : ['Breath','Mantra','Long mantra']
+    "Phases" : ['Pre-train','Post-train'],
+    "Meditation type" : ['Breath','Mantra','Long mantra']
 }
 first_choice = "Phases"
-first_choice = st.sidebar.selectbox("First level options", ['Phases','Meditation'])
-second_choice = st.sidebar.selectbox("Second level options", level_two_options[first_choice])
-st.write("You chose: ", second_choice)
+first_choice = st.sidebar.selectbox("Que souhaitez-vous prédire ?", ['Suis-je en méditation','Quel type de méditation'])
+# second_choice = st.sidebar.selectbox("Quel type de méditation souhaitez-vous ?", level_two_options[first_choice])
+# st.write("You chose: ", second_choice)
 
 
-# query = '/predict/task1?sujets=1&labels=Medita&labels=slMedita&labels=restCE01&sessions=premedita&window_size=1000&step=1000&start=0'
-# predictions,test,accuracy_score,classification_report,Confusion_matrix = api_predict(query)
-# predictions
-dict = api_predict_task1()
-dict
+eeg_file = st.file_uploader('Déposez ici votre enregistrement EEG')
+arr = load_eeg(eeg_file)
 
 
-## Fichier à afficher :
-fic="/Users/nlegeai/code/sbenchokroun/meditation/raw_data/derivatives/ml_preproc_data/sub-001/sub-001_ses-premedita_task-slMedita_eeg_preproc.npy"
+f"""
+  ## Display EEG file {sujet}
+"""
+
+# fic=f"{DATAFILE_PATH}/{sujet}/{sujet}_ses-premedita_task-restOE_eeg_preproc.npy"
+# meditation_bucket_2271/raw_data/derivatives/ml_preproc_data/{sujet}/{sujet}_ses-premedita_task-slMedita_eeg_preproc.npy
 # fic="/Users/nlegeai/code/sbenchokroun/meditation/raw_data/derivatives/ml_preproc_data/sub-074/sub-074_ses-premedita_task-restOE_eeg_preproc.npy"
 
-arr = load_eeg(fic)
-# disp = st.dataframe(pd.DataFrame(arr).head())
+# st.write(arr[0,:,:])
+
+_arr = arr[:,:,0]
 
 # -------------------------------------------------- #
 # Visualiser les 5 premières secondes (250Hz x 5s)
 # -------------------------------------------------- #
 sampling_rate = 250
 secondes = 5
-n_samples = sampling_rate * secondes
-time = np.linspace(0, secondes, n_samples)
+# n_samples = sampling_rate * secondes
+# time = np.linspace(0, secondes, n_samples)
 
 fig, axes = plt.subplots(10, 1, figsize=(15, 10), sharex=True)
 
+# for i, ax in enumerate(axes):
+#     ax.plot(time, _arr[i, :n_samples], linewidth=0.8)
+#     # ax.plot(time, arr[i,:,:n_samples], linewidth=0.8)
+#     ax.set_ylabel(f"Canal {i+1} (µV)")
+#     ax.set_ylim(-100, 100)
+
 for i, ax in enumerate(axes):
-    ax.plot(time, arr[i, :n_samples], linewidth=0.8)
-    ax.set_ylabel(f"Canal {i+1} (µV)")
+    ax.plot(_arr[i,:], linewidth=0.8)
+    ax.set_ylabel(f"Sample {i+1} (µV)")
     ax.set_ylim(-100, 100)
 
 axes[-1].set_xlabel("Temps (secondes)")
@@ -112,47 +145,16 @@ st.pyplot(fig)
 plt.close(fig)
 
 
-# # -------------------------------------------------- #
-# # Paramètres interactifs dans la sidebar
-# # -------------------------------------------------- #
-# # st.sidebar.header("Paramètres")
+files = {"file":(eeg_file.name, eeg_file.getvalue())}
 
-# sampling_rate = 250 #st.sidebar.number_input("Fréquence d'échantillonnage (Hz)", value=250, step=1)
-# secondes = 5 #st.sidebar.slider("Durée à afficher (s)", min_value=1, max_value=30, value=5)
-# # n_canaux = min(arr.shape[0], 10)
-# canaux_affiches = 10 #st.sidebar.slider("Nombre de canaux", min_value=1, max_value=n_canaux, value=n_canaux)
-# ylim = 100 #st.sidebar.slider("Amplitude µV (±)", min_value=10, max_value=500, value=100)
+st.write(eeg_file.name)
+response = requests.post("https://meditation-523364270055.europe-west1.run.app/predict/task1_intra", files=files)
 
-# # -------------------------------------------------- #
-# # Calcul
-# # -------------------------------------------------- #
-# n_samples = min(sampling_rate * secondes, arr.shape[1])
-# time = np.linspace(0, secondes, n_samples)
+st.write(response.status_code)
 
-# # -------------------------------------------------- #
-# # Affichage Matplotlib → st.pyplot
-# # -------------------------------------------------- #
-# fig, axes = plt.subplots(canaux_affiches, 1, figsize=(15, canaux_affiches * 1.2), sharex=True)
+prediction = response.json()
 
-# if canaux_affiches == 1:
-#     axes = [axes]  # uniformiser pour la boucle
+st.write(prediction)
+# pred = prediction['fare']
 
-# for i, ax in enumerate(axes):
-#     ax.plot(time, arr[i, :n_samples], linewidth=0.8)
-#     ax.set_ylabel(f"Canal {i+1} (µV)", fontsize=8)
-#     ax.set_ylim(-ylim, ylim)
-
-# axes[-1].set_xlabel("Temps (secondes)")
-# fig.suptitle(f"Signal EEG — {secondes} premières secondes", fontsize=14)
-# plt.tight_layout()
-
-# st.pyplot(fig)
-# plt.close(fig)  # libère la mémoire
-
-# # -------------------------------------------------- #
-# # Infos sur le fichier
-# # -------------------------------------------------- #
-# st.sidebar.markdown("---")
-# st.sidebar.write(f"**Forme du tableau :** {arr.shape}")
-# st.sidebar.write(f"**Durée totale :** {arr.shape[1] / sampling_rate:.1f} s")
-# st.sidebar.write(f"**Canaux disponibles :** {arr.shape[0]}")
+# st.header(f'Fare amount: ${round(pred, 2)}')
