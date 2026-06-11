@@ -20,8 +20,8 @@ titre_1 = '<b><center><p style="font-family:sans-serif; color:Green; font-size: 
 st.markdown(titre_1, unsafe_allow_html=True)
 
 subject_type = st.radio(
-    "S'agit t'il d'un sujet connu ou non ?",
-    ["Oui, il s'agit d'un sujet connu", "Non, il s'agit d'un sujet inconnu"]
+    "S'agit-il d'un sujet déjà connu ou non ?",
+    ["Oui, il s'agit d'un sujet déjà connu", "Non, il s'agit d'un sujet inconnu"]
 )
 
 try:
@@ -30,47 +30,26 @@ try:
 except (TypeError, NameError, AttributeError):
     pass  #st.markdown("""Veuillez choisir un fichier d'ondes cérébrales""")
 
-f"""
-  ## Signal EEG du sujet
-"""
 
-# -------------------------------------------------- #
-# Visualiser les 5 premières secondes (250Hz x 5s)
-# -------------------------------------------------- #
-try:
-    _arr = arr[:,:,0]
 
-    fig, axes = plt.subplots(10, 1, figsize=(15, 10), sharex=True)
 
-    for i, ax in enumerate(axes):
-        ax.plot(_arr[i,:], linewidth=0.8)
-        ax.set_ylabel(f"Sample {i+1} (µV)")
-        ax.set_ylim(-100, 100)
-
-    axes[-1].set_xlabel("Temps (secondes)")
-    fig.suptitle("Signal EEG — Méditation (5 premières secondes)", fontsize=14)
-    plt.tight_layout()
-    plt.show()
-    # st.pyplot(plt.gcf())
-    st.pyplot(fig)
-    plt.close(fig)
-except (TypeError, NameError, AttributeError):
-    pass
-
-if subject_type == "Oui, il s'agit d'un sujet connu":
+if subject_type == "Oui, il s'agit d'un sujet déjà connu":
     url = f"{API_URL}/predict/task1_intra"
-    title = "Prédiction d'un sujet connu"
+    title = "Notre prédiction pour un sujet déjà connu"
 elif subject_type == "Non, il s'agit d'un sujet inconnu":
     url = f"{API_URL}/predict/task_inter"
-    title = "Prédiction d'un sujet inconnu"
+    title = "Notre prédiction pour un sujet inconnu"
 
-f"""
-  ## {title}
-"""
+# f"""
+#   ##  '<b><p style="font-family:sans-serif; color:Green; font-size: 42px;">{title}</p></b>'
+# """
+titre_2 = '<b><p style="font-family:sans-serif; color:Green; font-size: 30px;">'+title+'</p></b>'
+st.markdown(titre_2, unsafe_allow_html=True)
+
 try:
     files = {"file":(eeg_file.name, eeg_file.getvalue())}
 
-    with st.spinner('Veuillez patienter ...'):
+    with st.spinner('La prédiction est imminente ...'):
         response = requests.post(url, files=files).json()
 
         if response['prediction']==0:
@@ -94,10 +73,41 @@ try:
 
         if state and meditation_type:
             col1, col2 = st.columns([1,2])
-            col1.metric("État", state)
-            col2.metric("Type de méditation", meditation_type)
+            col1.metric("État", state, border=True)
+            col2.metric("Type de méditation", meditation_type, border=True)
         elif state:
             st.metric("État", state)
 
+except (TypeError, NameError, AttributeError):
+    pass
+
+
+
+# f"""
+#   ## Signal EEG du sujet
+# """
+titre_3 = '<b><p style="font-family:sans-serif; color:Green; font-size: 30px;">Signal EEG du sujet</p></b>'
+st.markdown(titre_3, unsafe_allow_html=True)
+
+# -------------------------------------------------- #
+# Visualiser les 4 premières secondes (250Hz x 4s)
+# -------------------------------------------------- #
+try:
+    _arr = arr[:,:,0]
+
+    fig, axes = plt.subplots(3, 1, figsize=(10, 10), sharex=True)
+
+    for i, ax in enumerate(axes):
+        ax.plot(_arr[i,:(4 * 250)], linewidth=0.8)
+        ax.set_ylabel(f"Sample {i+1}")
+        ax.set_ylim(-100, 100)
+
+    axes[-1].set_xlabel("Temps (secondes)")
+    fig.suptitle("Signal EEG — Méditation (4 premières secondes)", fontsize=14)
+    plt.tight_layout()
+    plt.show()
+    # st.pyplot(plt.gcf())
+    st.pyplot(fig)
+    plt.close(fig)
 except (TypeError, NameError, AttributeError):
     pass
