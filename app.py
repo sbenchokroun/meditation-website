@@ -6,6 +6,8 @@ import requests
 
 API_URL = st.secrets["API_URL"]
 
+st.set_page_config(layout="centered")
+
 # @st.cache_data
 def load_participants(file) -> pd.DataFrame:
     return pd.read_csv(file, sep='\t')
@@ -29,7 +31,7 @@ except (TypeError, NameError, AttributeError):
     pass  #st.markdown("""Veuillez choisir un fichier d'ondes cérébrales""")
 
 f"""
-  ## Display EEG file subject
+  ## Signal EEG du sujet
 """
 
 # -------------------------------------------------- #
@@ -57,10 +59,10 @@ except (TypeError, NameError, AttributeError):
 
 if subject_type == "Oui, il s'agit d'un sujet connu":
     url = f"{API_URL}/predict/task1_intra"
-    title = "Prediction task intra for known subject"
+    title = "Prédiction d'un sujet connu"
 elif subject_type == "Non, il s'agit d'un sujet inconnu":
     url = f"{API_URL}/predict/task_inter"
-    title = "Prediction task inter for unknown subject"
+    title = "Prédiction d'un sujet inconnu"
 
 f"""
   ## {title}
@@ -78,9 +80,6 @@ try:
         else:
             state = None
 
-        if state:
-            f"""State: {state}"""
-
         if "type de meditation" in response:
             if response["type de meditation"] == 0:
                 meditation_type = "HK (Mantra Hare Krishna)"
@@ -93,8 +92,12 @@ try:
         else:
             meditation_type = None
 
-        if meditation_type:
-            f"""Meditation type: {meditation_type}"""
+        if state and meditation_type:
+            col1, col2 = st.columns([1,2])
+            col1.metric("État", state)
+            col2.metric("Type de méditation", meditation_type)
+        elif state:
+            st.metric("État", state)
 
 except (TypeError, NameError, AttributeError):
     pass
