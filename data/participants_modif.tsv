@@ -1,75 +1,75 @@
 participant_id	firstname	lastname	group	post_test	pre_test	age	sex	hand
-sub-01	Samir		HK	done	done	21	F	R
-sub-02	Richard		HK	done	done	19	F	R
-sub-03	Nicolas		SA	done	done	21	F	R
-sub-04	Agathe		SA	done	done	21	F	R
-sub-05	Thimotée		BF	done	done	22	F	R
-sub-06	Camille 		SA	done	done	20	F	L
-sub-07	Louis 		BF	done	done	21	M	R
-sub-08	Emma 		HK	done	done	19	F	R
-sub-09	Gabriel 		BF	done	done	21	M	L
-sub-10	Chloé 		HK	done	done	19	F	R
-sub-11	Hugo 		BF	done	done	20	F	R
-sub-12	Manon 		SA	done	done	20	F	L
-sub-13	Arthur 		SA	done	done	21	M	R
-sub-14	Léa 		BF	done	done	20	F	R
-sub-15	Jules 		BF	done	done	22	M	R
-sub-16	Clara 		HK	done	done	21	F	R
-sub-17	Lucas 		HK	done	done	21	F	R
-sub-18	Sarah 		HK	done	done	20	M	R
-sub-19	Nathan 		SA	done	done	26	F	R
-sub-20	Juliette 		HK	done	done	31	M	R
-sub-21	Paul 		SA	done	done	27	M	R
-sub-22	Zoé 		BF	done	done	27	F	R
-sub-23	Thomas 		HK	done	done	21	F	R
-sub-24	Alice 		HK	done	done	22	F	R
-sub-25	Antoine 		BF	done	done	21	F	R
-sub-26	Inès 		SA	done	done	20	M	R
-sub-27	Maxime 		HK	done	done	20	M	R
-sub-28	Louise 		BF	done	done	28	M	R
-sub-29	Adrien 		HK	done	done	30	F	R
-sub-30	Eva 		SA	done	done	26	M	R
-sub-31	Romain 		SA		done	18	F	R
-sub-32	Margaux 		HK		done	21	F	R
-sub-33	Bastien 		SA	done	done	20	F	R
-sub-34	Océane 		HK	done	done	28	M	R
-sub-35	Théo 		HK		done	25	F	L
-sub-36	Marion 		SA	done	done	20	M	R
-sub-37	Valentin 		HK		done	24	M	R
-sub-38	Anaïs 		HK	done	done	20	M	R
-sub-39	Quentin 		HK	done	done	21	M	R
-sub-40	Jade 		HK	done	done	19	M	R
-sub-41	Victor 		HK	done	done	33	M	L
-sub-42	Pauline 		HK		done	18	M	R
-sub-43	Alexandre 		HK	done	done	20	F	R
-sub-44	Sébastien 		SA		done	24	F	R
-sub-45	Mathis 		HK		done	25	F	R
-sub-46	Élise 		HK	done	done	20	F	n/a
-sub-47	Candice 		SA	done	done	24	F	R
-sub-48	Maëlle 		SA	done	done	20	F	R
-sub-49	Benjamin 		SA	done	done	23	M	R
-sub-50	Noémie 		HK		done	21	M	R
-sub-51	Clément 		SA	done	done	28	M	R
-sub-52	Amandine 		HK		done	31	F	R
-sub-53	Yann 		SA	done	done	19	F	R
-sub-54	Lucie 		SA		done	21	M	R
-sub-55	Florian 		HK		done	19	F	R
-sub-56	Capucine 		HK		done	18	M	R
-sub-57	Simon 		HK		done	20	M	R
-sub-58	Mélanie 		HK		done	21	F	R
-sub-59	Enzo 		HK		done	20	F	R
-sub-60	Solène 		BF		done	21	F	R
-sub-61	Guillaume 		BF		done	22	F	R
-sub-62	Charlotte 		BF		done	19	M	R
-sub-63	Raphaël 		BF		done	22	F	R
-sub-64	Amélie 		BF		done	18	F	R
-sub-65	Pierre 		BF		done	19	F	R
-sub-66	Marine 		BF		done	33	F	R
-sub-67	Axel 		SA		done	22	M	R
-sub-68	Célia 		SA		done	21	F	R
-sub-69	Samuel 		SA		done	21	F	R
-sub-70	Laurine 		SA		done	25	M	R
-sub-71	Jérôme 		SA		done	20	F	R
-sub-72	Mathilde 		SA		done	20	F	R
-sub-73	Damien 		SA		done	18	F	R
-sub-74	Fanny 		SA		done	21	F	R
+sub-001	Samir		HK	done	done	21	F	R
+sub-002	Richard		HK	done	done	19	F	R
+sub-003	Nicolas		SA	done	done	21	F	R
+sub-004	Agathe		SA	done	done	21	F	R
+sub-005	Thimotée		BF	done	done	22	F	R
+sub-006	Camille 		SA	done	done	20	F	L
+sub-007	Louis 		BF	done	done	21	M	R
+sub-008	Emma 		HK	done	done	19	F	R
+sub-009	Gabriel 		BF	done	done	21	M	L
+sub-010	Chloé 		HK	done	done	19	F	R
+sub-011	Hugo 		BF	done	done	20	F	R
+sub-012	Manon 		SA	done	done	20	F	L
+sub-013	Arthur 		SA	done	done	21	M	R
+sub-014	Léa 		BF	done	done	20	F	R
+sub-015	Jules 		BF	done	done	22	M	R
+sub-016	Clara 		HK	done	done	21	F	R
+sub-017	Lucas 		HK	done	done	21	F	R
+sub-018	Sarah 		HK	done	done	20	M	R
+sub-019	Nathan 		SA	done	done	26	F	R
+sub-020	Juliette 		HK	done	done	31	M	R
+sub-021	Paul 		SA	done	done	27	M	R
+sub-022	Zoé 		BF	done	done	27	F	R
+sub-023	Thomas 		HK	done	done	21	F	R
+sub-024	Alice 		HK	done	done	22	F	R
+sub-025	Antoine 		BF	done	done	21	F	R
+sub-026	Inès 		SA	done	done	20	M	R
+sub-027	Maxime 		HK	done	done	20	M	R
+sub-028	Louise 		BF	done	done	28	M	R
+sub-029	Adrien 		HK	done	done	30	F	R
+sub-030	Eva 		SA	done	done	26	M	R
+sub-031	Romain 		SA		done	18	F	R
+sub-032	Margaux 		HK		done	21	F	R
+sub-033	Bastien 		SA	done	done	20	F	R
+sub-034	Océane 		HK	done	done	28	M	R
+sub-035	Théo 		HK		done	25	F	L
+sub-036	Marion 		SA	done	done	20	M	R
+sub-037	Valentin 		HK		done	24	M	R
+sub-038	Anaïs 		HK	done	done	20	M	R
+sub-039	Quentin 		HK	done	done	21	M	R
+sub-040	Jade 		HK	done	done	19	M	R
+sub-041	Victor 		HK	done	done	33	M	L
+sub-042	Pauline 		HK		done	18	M	R
+sub-043	Alexandre 		HK	done	done	20	F	R
+sub-044	Sébastien 		SA		done	24	F	R
+sub-045	Mathis 		HK		done	25	F	R
+sub-046	Élise 		HK	done	done	20	F	n/a
+sub-047	Candice 		SA	done	done	24	F	R
+sub-048	Maëlle 		SA	done	done	20	F	R
+sub-049	Benjamin 		SA	done	done	23	M	R
+sub-050	Noémie 		HK		done	21	M	R
+sub-051	Clément 		SA	done	done	28	M	R
+sub-052	Amandine 		HK		done	31	F	R
+sub-053	Yann 		SA	done	done	19	F	R
+sub-054	Lucie 		SA		done	21	M	R
+sub-055	Florian 		HK		done	19	F	R
+sub-056	Capucine 		HK		done	18	M	R
+sub-057	Simon 		HK		done	20	M	R
+sub-058	Mélanie 		HK		done	21	F	R
+sub-059	Enzo 		HK		done	20	F	R
+sub-060	Solène 		BF		done	21	F	R
+sub-061	Guillaume 		BF		done	22	F	R
+sub-062	Charlotte 		BF		done	19	M	R
+sub-063	Raphaël 		BF		done	22	F	R
+sub-064	Amélie 		BF		done	18	F	R
+sub-065	Pierre 		BF		done	19	F	R
+sub-066	Marine 		BF		done	33	F	R
+sub-067	Axel 		SA		done	22	M	R
+sub-068	Célia 		SA		done	21	F	R
+sub-069	Samuel 		SA		done	21	F	R
+sub-070	Laurine 		SA		done	25	M	R
+sub-071	Jérôme 		SA		done	20	F	R
+sub-072	Mathilde 		SA		done	20	F	R
+sub-073	Damien 		SA		done	18	F	R
+sub-074	Fanny 		SA		done	21	F	R
