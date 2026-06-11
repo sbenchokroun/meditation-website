@@ -1,27 +1,5 @@
-colorama
-google-cloud-storage
-wheel
-ipdb
-ipykernel
-yapf
 matplotlib
-#pytest
-seaborn
 numpy==1.23.5
 pandas==1.5.3
-scipy==1.10.0
-protobuf==3.19.6
-h5py==3.10.0
-db-dtypes
-pyarrow
 streamlit
-
-python-dotenv
-#psycopg2-binary
-
-# API
-fastapi==0.108.0
-pytz
-# tests
-httpx<0.28
-pytest-asyncio
+watchdog
